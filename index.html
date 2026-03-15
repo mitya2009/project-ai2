@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Искусственный интеллект</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior: smooth; }
+
+body {
+    margin: 0;
+    font-family: 'Orbitron', sans-serif;
+    background: #050a18;
+    color: #e0f7ff;
+    overflow-x: hidden;
+    font-size: 20px;
+}
+
+canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background: rgba(0,0,0,0.7);
+    padding: 20px;
+    text-align: center;
+}
+
+nav a {
+    color: #00f7ff;
+    margin: 0 20px;
+    text-decoration: none;
+    font-size: 20px;
+}
+
+header {
+    text-align: center;
+    padding: 180px 20px 80px 20px;
+}
+
+header h1 {
+    font-size: 60px;
+    color: #00f7ff;
+    text-shadow: 0 0 25px #00f7ff;
+}
+
+section {
+    padding: 70px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+h2 {
+    font-size: 38px;
+    color: #00f7ff;
+    margin-bottom: 20px;
+}
+
+.card {
+    background: rgba(0,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.2);
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    box-shadow: 0 0 25px #00f7ff;
+    transform: translateY(-8px);
+}
+
+.ai-item {
+    margin-bottom: 20px;
+}
+
+.link-btn{
+display:inline-block;
+margin-top:8px;
+color:#00f7ff;
+font-size:16px;
+text-decoration:none;
+}
+
+footer {
+    text-align: center;
+    padding: 50px;
+    border-top: 1px solid rgba(0,255,255,0.2);
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.7);
+justify-content:center;
+align-items:center;
+}
+
+.modal-content{
+background:#111;
+padding:20px;
+border-radius:15px;
+width:400px;
+max-width:80%;
+color:white;
+font-size:18px;
+text-align:center;
+border:1px solid #00f7ff;
+box-shadow:0 0 20px rgba(0,247,255,0.4);
+}
+
+.close{
+float:right;
+font-size:28px;
+cursor:pointer;
+color:#00f7ff;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<nav>
+<a href="#about">Что такое ИИ</a>
+<a href="#history">История</a>
+<a href="#facts">Факты</a>
+<a href="#tools">Технологии</a>
+<a href="#survey">Опрос</a>
+</nav>
+
+<header>
+<h1>Искусственный интеллект</h1>
+<p>От военных разработок до нейросетей, доступных каждому</p>
+</header>
+
+<section id="about">
+<h2>Что такое ИИ</h2>
+
+<div class="card">
+Искусственный интеллект — это направление информатики, которое занимается созданием систем, способных выполнять задачи, требующие интеллектуальной деятельности человека: анализ информации, обучение, принятие решений и прогнозирование.
+<br><br>
+Современный ИИ используется в поисковых системах, переводчиках, медицине, банковской сфере и обучающих технологиях.
+<br><br>
+<b>Основные виды ИИ:</b><br>
+• узкий искусственный интеллект — выполняет одну конкретную задачу;<br>
+• генеративный ИИ — создаёт тексты, изображения и музыку;<br>
+• обучающиеся системы — улучшают результаты на основе данных.
+</div>
+</section>
+
+<section id="history">
+<h2>История развития</h2>
+
+<div class="card">
+1950 — тест Тьюринга.<br><br>
+1956 — появление термина «искусственный интеллект».<br><br>
+1960-е — развитие вычислительных систем в военных исследованиях.<br><br>
+1997 — Deep Blue победил чемпиона мира по шахматам.<br><br>
+2016 — AlphaGo победила чемпиона мира по игре го.<br><br>
+2020-е — массовое распространение нейросетей.
+</div>
+</section>
+
+<section id="facts">
+<h2>Интересные факты</h2>
+
+<div class="card">
+Искусственный интеллект изначально активно развивался в рамках научных и военных исследований. 
+Первые вычислительные системы использовались для анализа больших объёмов информации, моделирования сложных процессов и ускорения принятия решений.
+</div>
+
+<div class="card">
+Современные нейросети содержат миллиарды параметров. 
+Это позволяет им анализировать огромные массивы данных, находить закономерности и создавать новый контент: тексты, изображения, музыку и даже видео.
+</div>
+
+<div class="card">
+ИИ уже используется в медицине: нейросети помогают находить признаки заболеваний на ранних стадиях, анализируют медицинские снимки и повышают точность диагностики.
+</div>
+
+<div class="card">
+<h3>📊 Почему ИИ важен сегодня?</h3>
+
+<p>
+Современные нейросети позволяют автоматизировать работу с текстами, создавать иллюстрации, обрабатывать звук и анализировать большие объёмы данных.
+Большинство сервисов доступны бесплатно и активно используются в образовании.
+</p>
+
+<p>⚡ Экономия времени при подготовке материалов</p>
+<p>📚 Помощь в создании учебных текстов</p>
+<p>🎨 Создание презентаций и изображений</p>
+<p>🎧 Автоматическая обработка аудио</p>
+<p>🤖 Персонализация обучения</p>
+</div>
+
+<div class="card">
+<h3>📈 Статистика развития ИИ</h3>
+
+<p>
+По оценкам экспертов, рынок искусственного интеллекта растёт более чем на 30% в год.
+</p>
+
+<p>
+К 2030 году ИИ станет одной из ключевых технологий мировой экономики.
+</p>
+
+<p>
+Уже сегодня более 60% крупных компаний используют элементы искусственного интеллекта в своей работе.
+</p>
+</div>
+
+</section>
+
+<section id="tools">
+<h2>Технологии и инструменты</h2>
+
+<div class="card">
+<h3>📝 Для текста</h3>
+
+<div class="ai-item" onclick="openModal('chatgpt')">
+ChatGPT<br>
+<a class="link-btn" href="https://chat.openai.com" target="_blank">Перейти →</a>
+</div>
+
+<div class="ai-item" onclick="openModal('gigachat')">
+GigaChat<br>
+<a class="link-btn" href="https://giga.chat" target="_blank">Перейти →</a>
+</div>
+
+<div class="ai-item" onclick="openModal('yandexgpt')">
+YandexGPT<br>
+<a class="link-btn" href="https://alice.yandex.ru" target="_blank">Перейти →</a>
+</div>
+</div>
+
+<div class="card">
+<h3>🎨 Для изображений</h3>
+
+<div class="ai-item" onclick="openModal('midjourney')">
+Midjourney<br>
+<a class="link-btn" href="https://www.midjourney.com" target="_blank">Перейти →</a>
+</div>
+
+<div class="ai-item" onclick="openModal('shedevrum')">
+Шедеврум<br>
+<a class="link-btn" href="https://shedevrum.ai" target="_blank">Перейти →</a>
+</div>
+</div>
+
+<div class="card">
+<h3>🎵 Для звука</h3>
+
+<div class="ai-item" onclick="openModal('suno')">
+Suno<br>
+<a class="link-btn" href="https://suno.ai" target="_blank">Перейти →</a>
+</div>
+
+<div class="ai-item" onclick="openModal('whisper')">
+Whisper<br>
+<a class="link-btn" href="https://openai.com/research/whisper" target="_blank">Перейти →</a>
+</div>
+</div>
+</section>
+
+<section id="survey">
+<h2>Результаты опроса</h2>
+
+<div class="card">
+В опросе приняли участие 20 человек.
+</div>
+
+<div class="card">
+<div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap;">
+<img src="chart1_neural.png" style="width:280px; border-radius:12px;">
+<img src="chart2_usage_updated.png" style="width:280px; border-radius:12px;">
+<img src="chart3_purpose.png" style="width:280px; border-radius:12px;">
+</div>
+</div>
+</section>
+<section id="future">
+<h2>Будущее ИИ</h2>
+
+<div class="card">
+Искусственный интеллект в ближайшие годы будет всё активнее использоваться в различных сферах жизни: образовании, медицине, транспорте, промышленности и цифровых технологиях.
+</div>
+
+<div class="card">
+Ожидается, что нейросети смогут брать на себя часть рутинной работы: обработку информации, создание документов, анализ данных и помощь в принятии решений.
+</div>
+
+<div class="card">
+В образовании ИИ позволит быстрее создавать учебные материалы, адаптировать задания под уровень ученика и делать обучение более персонализированным.
+</div>
+
+<div class="card">
+При этом важной задачей остаётся безопасное и ответственное использование искусственного интеллекта, так как человек должен контролировать результаты работы нейросетей.
+</div>
+
+<div class="card">
+В будущем искусственный интеллект станет одной из ключевых технологий цифрового общества.
+</div>
+
+</section>
+
+<div id="modal" class="modal">
+<div class="modal-content">
+<span onclick="closeModal()" class="close">&times;</span>
+<p id="modal-text"></p>
+</div>
+</div>
+
+<footer>
+Проект по информатике | 2026
+</footer>
+
+<script>
+function openModal(type){
+let text="";
+if(type==="chatgpt") text="ChatGPT — создание текстов.";
+if(type==="gigachat") text="GigaChat — российская нейросеть.";
+if(type==="yandexgpt") text="YandexGPT — нейросеть Яндекса.";
+if(type==="midjourney") text="Midjourney — генерация изображений.";
+if(type==="shedevrum") text="Шедеврум — российская генерация изображений.";
+if(type==="suno") text="Suno — создание музыки.";
+if(type==="whisper") text="Whisper — распознавание речи.";
+
+document.getElementById("modal-text").innerText=text;
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+const canvas=document.getElementById("bg");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particlesArray=[];
+
+class Particle{
+constructor(){
+this.x=Math.random()*canvas.width;
+this.y=Math.random()*canvas.height;
+this.size=Math.random()*2;
+this.speedX=Math.random()*0.4-0.2;
+this.speedY=Math.random()*0.4-0.2;
+}
+update(){this.x+=this.speedX;this.y+=this.speedY;}
+draw(){
+ctx.fillStyle="#00f7ff";
+ctx.beginPath();
+ctx.arc(this.x,this.y,this.size,0,Math.PI*2);
+ctx.fill();
+}
+}
+
+function init(){
+for(let i=0;i<180;i++) particlesArray.push(new Particle());
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particlesArray.forEach(p=>{p.update();p.draw();});
+requestAnimationFrame(animate);
+}
+
+init();
+animate();
+</script>
+
+</body>
+</html>
